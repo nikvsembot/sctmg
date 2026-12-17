@@ -20,7 +20,7 @@ const top=col=>Math.max(0,...[...S[col].values()].map(x=>x.sort))+10;
 
 /* saving: one write at a time, retried, undoable */
 const over=new Map;let chain=Promise.resolve(),pend=0,bad=false;const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const syncText=()=>pend?'Saving':bad?'Not saved':S.stale?'May be out of date':'Saved';
+const syncText=()=>pend?'Saving':host.left()?`Backing up pictures, ${host.left()} left`:bad?'Not saved':S.stale?'May be out of date':'Saved';
 const showSync=()=>{const e=$('sync');if(e)e.textContent=syncText()};
 async function attempt(op,i=0){try{await op()}catch(e){if(i<5&&['unavailable','resource_exhausted'].includes(e?.code)){await wait(500*2**i+Math.random()*300);return attempt(op,i+1)}throw e}}
 function commit(changes,msg,canUndo=true){
@@ -120,7 +120,7 @@ function sync(el,ps){const old=new Map([...el.children].map(c=>[c.dataset.k,c]))
   const at=prev?prev.nextElementSibling:el.firstElementChild;if(at!==x)el.insertBefore(x,at);prev=x;if(kids)sync(x,kids)}
  old.forEach(x=>x.remove())}
 const key=()=>S.unit||S.view;let drawn='';
-function render(){if(S.unit&&S.gotU&&!S.units.has(S.unit))S.unit='';const u=S.units.get(S.unit);document.body.className=u?u.faction:S.view;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+(u?u.faction:S.view)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+function render(){if(!on)return;if(S.unit&&S.gotU&&!S.units.has(S.unit))S.unit='';const u=S.units.get(S.unit);document.body.className=u?u.faction:S.view;document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+(u?u.faction:S.view)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(drawn!=key()){drawn=key();$('main').replaceChildren()}sync($('main'),parts());showSync();
  if(S.view=='news'&&!S.unit&&db){const c=[...S.news].filter(([id,x])=>!x.seen&&!fresh.has(id)).map(([id])=>ch('news',id,{seen:true}));if(c.length){c.forEach(x=>fresh.add(x.id));commit(c,'')}}}
 const ys={};addEventListener('scroll',()=>{if(drawn)ys[drawn]=scrollY},{passive:true});
@@ -180,12 +180,12 @@ $('form').onsubmit=e=>{e.preventDefault();const v=values(),{col,id:old}=draft;v.
  const c=[...(same?[]:[{col,id,before,after}]),...more];if(c.length)commit(c,after.name+(before?' updated':' added'))};
 
 /* start */
-const live=new Set;let linked=false,reopen=null;const slow=setTimeout(()=>{S.stale=true;render()},10000);
+const live=new Set;let linked=false,reopen=null;let slow,on=false;
 function listen(col,flag){db.collection(col).onSnapshot(s=>{if(s.empty&&s.metadata.fromCache)return;const map=new Map(s.docs.map(d=>[d.id,CL[col](d.data())]));
   for(const[p,t]of over){const i=p.indexOf('/');if(p.slice(0,i)==col)t.after?map.set(p.slice(i+1),t.after):map.delete(p.slice(i+1))}
   S[col]=map;S[flag]=true;if(!s.metadata.fromCache){live.add(col);if(live.has('units')&&live.has('boxes')){clearTimeout(slow);S.stale=false;if(!linked){linked=true;if(S.units.has(location.hash.slice(1)))go()}}}
   if(col=='news'&&!s.metadata.fromCache&&!told){told=true;addNews()}render();if(reopen&&S.gotU&&S.gotB){const r=reopen;reopen=null;r.col=='units'?editUnit(r.id,{...S.units.get(r.id),...r.v}):editBox(r.id,{...S.boxes.get(r.id),...r.v})}
  },()=>{clearTimeout(slow);if(S.gotU&&S.gotB)S.stale=true;else S.dead='The connection was lost. Close the app and open it again.';render()})}
 let told=false;
-return{redraw(){sheets();drawn='';render()},start(){sheets();location.hash.length>1?go():render();db=host.db;assets=host.assets;listen('units','gotU');listen('boxes','gotB');listen('news','gotN')}};
+return{redraw(){sheets();drawn='';render()},sync:showSync,start(){on=true;slow=setTimeout(()=>{S.stale=true;render()},10000);sheets();location.hash.length>1?go():render();db=host.db;assets=host.assets;listen('units','gotU');listen('boxes','gotB');listen('news','gotN')}};
 }
