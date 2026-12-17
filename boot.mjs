@@ -2,6 +2,7 @@
 // (users/{uid}/sctmg_*), never in this public repository. Same Firebase project as Deckscan.
 import * as fb from './vendor/fb.mjs';
 import { run } from './app.mjs';
+import { cutOut } from './cut.mjs';
 
 // Public identifiers that every Firebase web page ships; the data is protected by Firestore rules.
 const CONFIG = { apiKey: 'AIzaSyBU7MMlOlnaEP54MyBghHNTVVuOBwy6srU', authDomain: 'deckscan-d64e8.firebaseapp.com', projectId: 'deckscan-d64e8', appId: '1:175405784113:web:015a7971643aa2b35f8910' };
@@ -36,7 +37,7 @@ const setWaiting = l => ls(upKey(), l.length ? JSON.stringify([...new Set(l)]) :
 async function keepPics(list) {
   for (const [, blob] of list) if (blob.size > 1e6) throw Object.assign(Error('That picture is too big.'), { code: 'too_big' });
   await store('readwrite', s => { for (const [n, blob] of list) s.put(blob, n) });
-  for (const [n, blob] of list) keep(n, blob);
+  for (const [n, blob] of list) { keep(n, blob); dropCut(n) }
   setWaiting([...waiting(), ...list.map(x => x[0])]); sendPics();
 }
 async function sendPics() {
@@ -53,7 +54,7 @@ async function sendPics() {
   sending = false;
 }
 const assets = { async upload(blob) { const id = fb.doc(col('pics')).id; await keepPics([['own/' + id, blob]]); return { id } } };
-const take = async d => { const v = d.data(); if (!v?.n) return false; const blob = new Blob([v.b.toUint8Array()], { type: v.t }); await store('readwrite', q => q.put(blob, v.n)); keep(v.n, blob); return true };
+const take = async d => { const v = d.data(); if (!v?.n) return false; const blob = new Blob([v.b.toUint8Array()], { type: v.t }); await store('readwrite', q => q.put(blob, v.n)); keep(v.n, blob); dropCut(v.n); return true };
 /* a new phone, or a newer set of pictures: fetch them all once. Later only what is missing. */
 async function loadCloud() {
   if (waiting().length) return 0;
@@ -63,6 +64,21 @@ async function loadCloud() {
 }
 const asked = new Set;
 const picURL = n => { const u = urls.get(n); if (!u && uid && !asked.has(n)) { asked.add(n); (async () => { await cloudOnce; if (urls.has(n)) return; const d = await fb.getDoc(ref('pics', safe(n))); if (d.exists() && await take(d)) app?.redraw() })().catch(() => {}) } return u || '' };
+
+/* models cut off their white background: made on this phone, kept on this phone, never sent */
+const CUT = 'cut1/', cutFailed = new Set, cutList = new Map; let cutting = false;
+const cutURL = f => urls.get(CUT + f) || '';
+const dropCut = n => { const k = CUT + n; cutFailed.delete(n); if (urls.has(k)) { URL.revokeObjectURL(urls.get(k)); urls.delete(k); store('readwrite', s => s.delete(k)).catch(() => {}) } };
+async function makeCuts(list) {
+  for (const [f, w] of list) if (urls.has(f) && !urls.has(CUT + f) && !cutFailed.has(f)) cutList.set(f, w);
+  if (cutting) return; cutting = true;
+  for (let x; (x = [...cutList].at(-1));) { // the page you look at goes first
+    const [f, w] = x; cutList.delete(f);
+    try { const b = await cutOut(await store('readonly', s => s.get(f)), w); await store('readwrite', s => s.put(b, CUT + f)).catch(() => {}); keep(CUT + f, b); app?.redraw() } catch { cutFailed.add(f) }
+    await new Promise(r => setTimeout(r, 30));
+  }
+  cutting = false;
+}
 
 /* one file holds the whole collection, with or without the pictures */
 const b64 = async blob => { const a = new Uint8Array(await blob.arrayBuffer()); let s = ''; for (let i = 0; i < a.length; i += 32768) s += String.fromCharCode(...a.subarray(i, i + 32768)); return btoa(s) };
@@ -75,7 +91,7 @@ async function importFile(file, say) {
   for (const c of COLS) { const es = Object.entries(d[c] || {}); for (let k = 0; k < es.length; k += 100) { const w = fb.writeBatch(fsdb); for (const [id, v] of es.slice(k, k + 100)) w.set(ref(c, id), v); await sent(w.commit()) } }
 }
 async function backup(data, withPics) {
-  const pics = {}; if (withPics) for (const [k, blob] of await Promise.all([store('readonly', s => s.getAllKeys()), store('readonly', s => s.getAll())]).then(([a, b]) => a.map((x, i) => [x, b[i]]))) pics[k] = { t: blob.type, b: await b64(blob) };
+  const pics = {}; if (withPics) for (const [k, blob] of await Promise.all([store('readonly', s => s.getAllKeys()), store('readonly', s => s.getAll())]).then(([a, b]) => a.map((x, i) => [x, b[i]]).filter(([x]) => !x.startsWith(CUT)))) pics[k] = { t: blob.type, b: await b64(blob) };
   const a = document.createElement('a'), d = new Date(); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'sctmg', v: 1, ...data, pics })], { type: 'application/json' }));
   a.download = `my-models-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
@@ -83,7 +99,7 @@ async function backup(data, withPics) {
 const readNews = () => fetch('data/news.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}));
 
 const show = html => { $('main').innerHTML = html };
-const page = (h, p, btns) => show(`<div class="head"><h1 style="font-size:34px">${h}</h1></div><div class="say" id="gate"><p style="font-size:19px">${p}</p><div class="gb">${btns}</div><p id="gm" role="status"></p></div>`);
+const page = (h, p, btns) => show(`<div class="head"><h1>${h}</h1></div><div class="say" id="gate"><p style="font-size:19px">${p}</p><div class="gb">${btns}</div><p id="gm" role="status"></p></div>`);
 function signInPage(err) {
   document.body.classList.add('gate');
   page('My models', 'Sign in with the same Google account as Deckscan. Then your models follow you to any phone or computer.', '<a class="b k w" id="deck" href="/deckscan/#settings">Sign in on Deckscan, then come back</a><button class="b w" id="pop">Sign in here (computer)</button><button class="b w" id="again">I am signed in, try again</button>');
@@ -103,7 +119,7 @@ let started = false;
 async function enter(user) {
   if (started) return; started = true; uid = user.uid; await loadLocal().catch(() => {});
   const begin = () => { document.body.classList.remove('gate'); app.start() };
-  app = run({ db, left: () => waiting().length, assets, pic: picURL, readNews, email: user.email || '', backup, importFile, pickFile, signOut: async () => { localStorage.setItem('sctmg.out', '1'); await fb.signOut(auth); location.reload() } });
+  app = run({ db, cut: cutURL, makeCuts, left: () => waiting().length, assets, pic: picURL, readNews, email: user.email || '', backup, importFile, pickFile, signOut: async () => { localStorage.setItem('sctmg.out', '1'); await fb.signOut(auth); location.reload() } });
   // is there anything yet? the phone's own copy answers first, then Firebase
   let first; const late = setTimeout(() => page('My models', 'Still connecting. It opens by itself when there is internet.', '<button class="b k w" onclick="location.reload()">Try again</button>'), 9000);
   try { first = await new Promise((ok, no) => { const stop = fb.onSnapshot(col('units'), { includeMetadataChanges: true }, s => { if (!s.empty || !s.metadata.fromCache) { stop(); ok(!s.empty) } }, no) }) }

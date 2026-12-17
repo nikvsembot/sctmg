@@ -5,7 +5,7 @@
 <title>My models</title>
 <meta name="description" content="A private tracker for tabletop miniatures: what is built, painted and on the way.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#05070f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/app-192.png">
 <link rel="apple-touch-icon" href="icons/app-180.png">
@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 </head>
 <body class="home gate">
-<nav aria-label="Sections"><a href="#home">Home</a><a href="#terran">Terran</a><a href="#zerg">Zerg</a><a href="#protoss">Protoss</a><a href="#boxes">Orders</a></nav>
+<nav aria-label="Sections"><a class="home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M2.5 16.5C6 18 18 12 21.5 7.5" class="l"/></svg>Home</a><a class="terran" href="#terran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8zm4 5.5a4.5 4.5 0 100 9 4.500 4.500 0 000-9z" fill-rule="evenodd"/></svg>Terran</a><a class="zerg" href="#zerg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2c0 9 1 14 4 20C8 14 7 8 4 2zM11 2c-1 8 0 14 2 20 1-8 1-14-2-20zM19 2c-3 5-4 12-2 20 3-6 4-13 2-20z"/></svg>Zerg</a><a class="protoss" href="#protoss"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l7 11-7 11-7-11zm0 6.500L9 12l3 4.500L15 12z" fill-rule="evenodd"/></svg>Protoss</a><a class="cargo" href="#boxes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm3 3v8h2V8zm4 0v8h2V8zm4 0v8h2V8zm4 0v8h2V8z" fill-rule="evenodd"/></svg>Orders</a></nav>
 <main id="main"><div class="head"><h1>Opening</h1></div></main>
 <div id="toast" role="status" hidden><span id="tmsg"></span><button id="undo">Undo</button></div>
 <dialog id="pick" aria-labelledby="pickh"><div class="in"><h2 id="pickh" tabindex="-1" autofocus></h2><div id="picks"></div><div class="row"><button class="b" id="skip">Built, pose unknown</button><button class="b" id="pc">Cancel</button></div></div></dialog>

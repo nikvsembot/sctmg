@@ -1,3 +1,10 @@
+The four display faces in this folder are also under the SIL Open Font License 1.1 below:
+terran.woff2, zerg.woff2, protoss.woff2, cargo.woff2
+big-shoulders-stencil: Copyright 2019 The Big Shoulders Project Authors (https://github.com/xotypeco/big_shoulders)
+metal-mania: Copyright (c) 2012 by Open Window (dathanboardman@gmail.com) with Reseved Font Name "Metal Mania"
+metamorphous: Copyright (c) 2011, Sorkin Type Co (www.sorkintype.com eben@eyebytes.com) with Reserved Font Name "Metamorphous".
+saira-stencil-one: Copyright 2019 The Saira Stencil Project Authors (https://github.com/Omnibus-Type/Saira)
+
 Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansCondensed-ThinItalic.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansCondensed-ExtraLight.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansCondensed-ExtraLightItalic.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansCondensed-Light.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansCondensed-LightItalic.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansCondensed-Regular.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansCondensed-Italic.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansCondensed-Medium.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansCondensed-MediumItalic.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansCondensed-SemiBold.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansCondensed-SemiBoldItalic.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansCondensed-Bold.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansCondensed-BoldItalic.ttf: Copyright 2019 IBM Corp. All rights reserved.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
