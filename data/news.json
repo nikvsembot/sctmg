@@ -1,0 +1,82 @@
+{
+ "wave-4": {
+  "title": "Wave 4",
+  "when": "Out Dec 7, 2026",
+  "text": "Purification Two-Player Starter and the Firebat box. You ordered both.",
+  "link": "https://sagaconcepts.com/blogs/blog/starcraft-tabletop-miniatures-game-roadmap-upcoming-waves",
+  "src": "Saga Concepts",
+  "items": [],
+  "sort": 10
+ },
+ "solo-2027": {
+  "title": "Alarak, Reaver, Stukov, Infested Marines",
+  "when": "Q1 2027, planned",
+  "text": "Sold on their own. All four are already in your Purification box.",
+  "link": "https://sagaconcepts.com/blogs/blog/starcraft-tabletop-miniatures-game-roadmap-upcoming-waves",
+  "src": "Saga Concepts",
+  "items": [],
+  "sort": 20
+ },
+ "wave-5": {
+  "title": "Wave 5",
+  "when": "Q1 2027, planned",
+  "text": "One hero and three flyers. No prices yet. The shop guesses February.",
+  "link": "https://sagaconcepts.com/blogs/blog/starcraft-tmg-wave-5-preview-mengsk-banshee-mutalisk-scout",
+  "src": "Saga Concepts",
+  "items": [
+   "Arcturus Mengsk",
+   "Banshee",
+   "Mutalisk",
+   "Scout"
+  ],
+  "sort": 30
+ },
+ "wave-6": {
+  "title": "Wave 6",
+  "when": "Q1 2027, planned",
+  "text": "Two Protoss Archons and a terrain set. The shop guesses March.",
+  "link": "https://sagaconcepts.com/blogs/blog/starcraft-tabletop-miniatures-game-roadmap-upcoming-waves",
+  "src": "Saga Concepts",
+  "items": [
+   "Archon",
+   "Dark Archon",
+   "Mar Sara Ruined City terrain"
+  ],
+  "sort": 40
+ },
+ "wave-7": {
+  "title": "Wave 7",
+  "when": "Q2 2027, planned",
+  "text": "One-player starters and a story campaign. The shop guesses April or May.",
+  "link": "https://sagaconcepts.com/blogs/blog/starcraft-tabletop-miniatures-game-roadmap-upcoming-waves",
+  "src": "Saga Concepts",
+  "items": [
+   "Tal'darim one-player starter",
+   "Nova one-player starter",
+   "Narrative campaign"
+  ],
+  "sort": 50
+ },
+ "wave-8": {
+  "title": "Wave 8",
+  "when": "Q2 2027, planned",
+  "text": "One unit per faction. The shop guesses June.",
+  "link": "https://sagaconcepts.com/blogs/blog/starcraft-tabletop-miniatures-game-roadmap-upcoming-waves",
+  "src": "Saga Concepts",
+  "items": [
+   "Lurker",
+   "Dark Templar",
+   "Ghost"
+  ],
+  "sort": 60
+ },
+ "dice-2027": {
+  "title": "New dice",
+  "when": "2027, no date",
+  "text": "The dice sold now are discontinued. A new design is planned. Faction dice are on your want list, so buy soon if you like the old look.",
+  "link": "https://sagaconcepts.com/blogs/blog/starcraft-tabletop-miniatures-game-roadmap-upcoming-waves",
+  "src": "Saga Concepts",
+  "items": [],
+  "sort": 70
+ }
+}

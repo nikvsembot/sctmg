@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My models</title>
+<meta name="description" content="A private tracker for tabletop miniatures: what is built, painted and on the way.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111111">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="app.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body class="home gate">
+<nav aria-label="Sections"><a href="#home">Home</a><a href="#terran">Terran</a><a href="#zerg">Zerg</a><a href="#protoss">Protoss</a><a href="#boxes">Orders</a></nav>
+<main id="main"><div class="head"><h1>Opening</h1></div></main>
+<div id="toast" role="status" hidden><span id="tmsg"></span><button id="undo">Undo</button></div>
+<dialog id="pick" aria-labelledby="pickh"><div class="in"><h2 id="pickh" tabindex="-1" autofocus></h2><div id="picks"></div><div class="row"><button class="b" id="skip">Built, pose unknown</button><button class="b" id="pc">Cancel</button></div></div></dialog>
+<dialog id="stage" aria-labelledby="sth"><div class="in"><h2 id="sth" tabindex="-1" autofocus></h2><div id="stp"></div><div id="stages"></div><div class="row"><button class="b" id="cpose">Change the pose</button><button class="b" id="stc">Close</button></div></div></dialog>
+<dialog id="ed" aria-labelledby="edh"><form class="in" id="form" novalidate></form></dialog>
+<input type="file" id="one" accept="image/*" hidden>
+<script type="module" src="boot.mjs"></script>
+</body>
+</html>
