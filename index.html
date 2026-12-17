@@ -21,6 +21,10 @@
 <dialog id="stage" aria-labelledby="sth"><div class="in"><h2 id="sth" tabindex="-1" autofocus></h2><div id="stp"></div><div id="stages"></div><div class="row"><button class="b" id="cpose">Change the pose</button><button class="b" id="stc">Close</button></div></div></dialog>
 <dialog id="ed" aria-labelledby="edh"><form class="in" id="form" novalidate></form></dialog>
 <input type="file" id="one" accept="image/*" hidden>
-<script type="module" src="boot.mjs"></script>
+<script>
+function stuck(){var m=document.getElementById('main');if(m&&/Opening/.test(m.textContent))m.innerHTML='<div class="head"><h1>My models</h1></div><div class="say"><p>The app did not open. Check your internet and try again.</p><button class="b k w" onclick="location.reload()">Try again</button></div>'}
+setTimeout(stuck,15000)
+</script>
+<script type="module" src="boot.mjs" onerror="stuck()"></script>
 </body>
 </html>
